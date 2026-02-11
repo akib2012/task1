@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .services-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            padding: 60px;
+            align-items: start;
+        }
+
+        /* ==================== LEFT SECTION ==================== */
+        .services-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .services-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: #ff6b6b;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .services-heading {
+            font-size: 42px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.3;
+            margin-bottom: 25px;
+        }
+
+        .services-description {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .services-description:last-of-type {
+            margin-bottom: 50px;
+        }
+
+        /* ==================== ANIMATED COUNTER ==================== */
+        .counter-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0;
+        }
+
+        .counter-number {
+            font-size: 64px;
+            font-weight: 700;
+            color: #ff6b6b;
+            line-height: 1;
+            margin-bottom: 8px;
+            /* Smooth fade-in and scale-up animation */
+            animation: counterSlideUp 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px) scale(0.85);
+        }
+
+        /* CSS-only animation: fade-in + scale-up + slide-up */
+        @keyframes counterSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.85);
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .counter-caption {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+            /* Fade-in animation with slight delay */
+            animation: captionFadeIn 1.2s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        /* CSS-only animation: fade-in for label */
+        @keyframes captionFadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* ==================== RIGHT SECTION - CARDS ==================== */
+        .services-right {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 15px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.15);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .service-card:nth-child(1) .service-icon {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+        }
+
+        .service-card:nth-child(2) .service-icon {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+        }
+
+        .service-card:nth-child(3) .service-icon {
+            background: linear-gradient(135deg, #ffe66d 0%, #ffcb42 100%);
+        }
+
+        .service-card:nth-child(4) .service-icon {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #666;
+        }
+
+        .service-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .service-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 1024px) {
+            .services-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                padding: 50px 40px;
+            }
+
+            .services-heading {
+                font-size: 36px;
+            }
+
+            .counter-number {
+                font-size: 48px;
+                min-width: 150px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .services-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 40px 25px;
+            }
+
+            .services-heading {
+                font-size: 28px;
+            }
+
+            .services-description {
+                font-size: 14px;
+            }
+
+            .services-right {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .service-card {
+                padding: 25px 20px;
+            }
+
+            .counter-number {
+                font-size: 42px;
+                min-width: 120px;
+                height: 50px;
+            }
+
+            .service-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                margin-bottom: 15px;
+            }
+
+            .service-title {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-container {
+                border-radius: 15px;
+            }
+
+            .services-content {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                padding: 30px 20px;
+            }
+
+            .services-label {
+                font-size: 11px;
+                letter-spacing: 2px;
+            }
+
+            .services-heading {
+                font-size: 24px;
+                margin-bottom: 18px;
+            }
+
+            .services-description {
+                font-size: 13px;
+                margin-bottom: 12px;
+            }
+
+            .services-description:last-of-type {
+                margin-bottom: 35px;
+            }
+
+            .services-right {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .service-card {
+                padding: 22px 18px;
+            }
+
+            .counter-number {
+                font-size: 36px;
+                min-width: 100px;
+                height: 45px;
+            }
+
+            .counter-caption {
+                font-size: 13px;
+            }
+
+            .service-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+            }
+
+            .service-title {
+                font-size: 15px;
+            }
+
+            .service-description {
+                font-size: 13px;
+            }
+
+            .counter-section {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="services-container">
+        <div class="services-content">
+            <!-- LEFT SECTION -->
+            <div class="services-left">
+                <div>
+                    <p class="services-label">Our Services</p>
+                    <h2 class="services-heading">Your Home to a Fresh New Look</h2>
+                    <p class="services-description">
+                        Transform your living space into a stunning sanctuary with our comprehensive home renovation
+                        services. From concept to completion, we deliver excellence in every project.
+                    </p>
+                    <p class="services-description">
+                        Our experienced team combines innovative design with quality craftsmanship to create spaces that
+                        reflect your unique style and enhance your lifestyle.
+                    </p>
+                </div>
+
+                <!-- ANIMATED COUNTER -->
+                <div class="counter-section">
+                    <div class="counter-number">2,000+</div>
+                    <p class="counter-caption">Sites Built</p>
+                </div>
+            </div>
+
+            <!-- RIGHT SECTION - SERVICE CARDS -->
+            <div class="services-right">
+                <!-- Card 1 -->
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3 class="service-title">Custom Design</h3>
+                    <p class="service-description">
+                        Tailored design solutions that perfectly match your vision and lifestyle needs.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3 class="service-title">Quality Build</h3>
+                    <p class="service-description">
+                        Expert craftsmanship using premium materials and proven construction techniques.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3 class="service-title">Fast Delivery</h3>
+                    <p class="service-description">
+                        Efficient project management ensuring timely completion without compromising quality.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="service-card">
+                    <div class="service-icon">💡</div>
+                    <h3 class="service-title">Innovation</h3>
+                    <p class="service-description">
+                        Latest design trends and smart solutions for modern living spaces.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
